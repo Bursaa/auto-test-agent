@@ -1,86 +1,43 @@
-# Taskly App
+# Taskly
 
-## Setup
+Prosta aplikacja do zarzadzania zadaniami: frontend React/TypeScript komunikuje
+sie z API FastAPI. Backend udostepnia operacje CRUD dla zadan, a dane przechowuje
+w PostgreSQL.
 
-```sh
-cp .env.example .env
+## Wymagania
+
+- Python zgodny z zaleznosciami backendu
+- Node.js 22.12 lub nowszy i npm
+- Dzialajaca baza PostgreSQL
+
+## Uruchomienie lokalne
+
+W pierwszym terminalu uruchom backend (PowerShell):
+
+```powershell
+cd backend
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+$env:DATABASE_URL = "postgresql+psycopg://uzytkownik:haslo@localhost:5432/taskly"
+uvicorn app.main:app --reload
 ```
 
-## Docker
+Utworz baze `taskly` i podaj w `DATABASE_URL` dane swojego lokalnego PostgreSQL.
+API i dokumentacja Swagger beda dostepne pod `http://127.0.0.1:8000` oraz
+`http://127.0.0.1:8000/docs`.
 
-```sh
-docker compose up --build -d --wait
-```
+W drugim terminalu uruchom frontend:
 
-Application: http://localhost:8080. API: http://localhost:8000/docs.
-
-```sh
-docker compose down
-```
-
-## Frontend
-
-Installation:
-
-```sh
+```powershell
 cd frontend
-npm ci
-```
-
-Development — http://localhost:5173:
-
-```sh
+npm install
 npm run dev
 ```
 
-Storybook — http://localhost:6006:
+Vite wyswietli adres strony w terminalu.
 
-```sh
-npm run storybook
-```
+## Testy
 
-Tests:
-
-```sh
-npm test
-```
-
-Coverage — `frontend/coverage/index.html`:
-
-```sh
-npm run test:coverage
-```
-
-## Backend
-
-Installation (from the repository root):
-
-```sh
-python3 -m venv backend/.venv
-source backend/.venv/bin/activate
-python -m pip install -r backend/requirements.txt
-```
-
-Development — http://localhost:8000/docs:
-
-```sh
-docker compose up -d --wait postgres
-cd backend
-python -m uvicorn app.main:app --reload
-```
-
-Tests (in `backend`, with `.venv` activated):
-
-```sh
-python -m pytest
-```
-
-Coverage — `backend/coverage/html/index.html`:
-
-```sh
-python -m pytest --cov=app --cov-report=term-missing --cov-report=html
-```
-
-## Pull request test agent
-
-The single-agent Copilot workflow, isolated test jobs, reusable skills, security boundaries, and setup prerequisites are documented in [SOLUTION.md](SOLUTION.md). It runs for same-repository pull requests and commits verified generated tests to the PR branch. A manual `Bulk test agent` workflow can also raise coverage for the whole application and open a pull request with the result.
+- Backend: w katalogu `backend` uruchom `pytest`.
+- Frontend: w katalogu `frontend` uruchom `npm test`.
